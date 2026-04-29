@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidade — AduboCalc</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.10);
+    --neon: #00E676;
+    --neon-dim: rgba(0,230,118,0.15);
+    --text-hi: #FFFFFF;
+    --text-mid: rgba(255,255,255,0.70);
+    --text-low: rgba(255,255,255,0.40);
+    --accent-2: #00BCD4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-mid);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ─── background texture ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(0,230,118,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(0,188,212,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── layout ─── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 28px 100px;
+  }
+
+  /* ─── header ─── */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 56px;
+    animation: fadeUp .7s ease both;
+  }
+
+  .logo-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    background: var(--neon-dim);
+    border: 1px solid rgba(0,230,118,0.35);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-icon svg { width: 28px; height: 28px; }
+
+  .logo-text h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--neon);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-text p {
+    font-size: 12px;
+    color: var(--text-low);
+    margin-top: 1px;
+    font-style: italic;
+  }
+
+  /* ─── hero tag ─── */
+  .doc-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+    animation: fadeUp .7s .1s ease both;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-low);
+  }
+
+  .tag.green { border-color: rgba(0,230,118,.4); color: var(--neon); background: var(--neon-dim); }
+
+  /* ─── intro box ─── */
+  .intro {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--neon);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 52px;
+    animation: fadeUp .7s .15s ease both;
+  }
+
+  .intro p { color: var(--text-mid); }
+  .intro strong { color: var(--text-hi); }
+
+  /* ─── sections ─── */
+  section {
+    margin-bottom: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 32px 28px;
+    animation: fadeUp .6s ease both;
+  }
+
+  section:nth-child(2) { animation-delay: .05s }
+  section:nth-child(3) { animation-delay: .10s }
+  section:nth-child(4) { animation-delay: .15s }
+  section:nth-child(5) { animation-delay: .20s }
+  section:nth-child(6) { animation-delay: .25s }
+  section:nth-child(7) { animation-delay: .30s }
+  section:nth-child(8) { animation-delay: .35s }
+  section:nth-child(9) { animation-delay: .40s }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--neon);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: .7;
+  }
+
+  h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-hi);
+    margin-bottom: 16px;
+    letter-spacing: -.2px;
+  }
+
+  p { margin-bottom: 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ─── highlight box ─── */
+  .highlight {
+    background: var(--neon-dim);
+    border: 1px solid rgba(0,230,118,.25);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    color: var(--text-hi);
+    font-weight: 300;
+  }
+
+  .highlight strong { color: var(--neon); }
+
+  /* ─── list ─── */
+  ul {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  ul li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    color: var(--text-mid);
+  }
+
+  ul li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--neon);
+    opacity: .6;
+  }
+
+  /* ─── table ─── */
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  th {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-low);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    color: var(--text-mid);
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  td strong { color: var(--text-hi); font-weight: 500; }
+
+  td .pill {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+  }
+  .pill-green { background: rgba(0,230,118,.15); color: var(--neon); border: 1px solid rgba(0,230,118,.3); }
+  .pill-gray  { background: rgba(255,255,255,.06); color: var(--text-low); border: 1px solid var(--border); }
+
+  /* ─── divider ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--neon) 0%, transparent 100%);
+    opacity: .2;
+    margin: 8px 0 20px;
+  }
+
+  /* ─── footer ─── */
+  footer {
+    margin-top: 64px;
+    text-align: center;
+    animation: fadeUp .6s .5s ease both;
+  }
+
+  footer .footer-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--neon);
+    margin-bottom: 6px;
+  }
+
+  footer p { font-size: 12px; color: var(--text-low); }
+
+  footer .updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-low);
+    font-family: 'Space Mono', monospace;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+  }
+
+  footer .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--neon);
+    box-shadow: 0 0 6px var(--neon);
+  }
+
+  /* ─── animation ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 540px) {
+    .wrapper { padding: 36px 18px 80px; }
+    section { padding: 24px 20px 20px; }
+    h2 { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A5.17 5.17 0 0 0 8 20c9 0 11-9 11-9" stroke="#00E676" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M3.82 21.34C3.82 21.34 6 14 14 10" stroke="#00E676" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 2.5"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>AduboCalc</h1>
+      <p>Adubação inteligente para o campo</p>
+    </div>
+  </header>
+
+  <!-- META TAGS -->
+  <div class="doc-meta">
+    <span class="tag green">Política de Privacidade</span>
+    <span class="tag">LGPD Conformidade</span>
+    <span class="tag">Versão 1.0</span>
+    <span class="tag">Português (BR)</span>
+  </div>
+
+  <!-- INTRO -->
+  <div class="intro">
+    <p>O <strong>AduboCalc</strong> foi desenvolvido com respeito à sua privacidade como princípio central de design. Este documento descreve como o aplicativo trata — ou, na grande maioria dos casos, <strong>não trata</strong> — suas informações pessoais.</p>
+    <br>
+    <p>Esta Política de Privacidade está em conformidade com a <strong>Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018)</strong> e demais normas aplicáveis de proteção de dados no Brasil.</p>
+  </div>
+
+  <!-- 1. IDENTIFICAÇÃO -->
+  <section>
+    <div class="section-num">01 —</div>
+    <h2>Identificação do Responsável</h2>
+    <div class="divider"></div>
+    <p>Para os fins da LGPD, o <strong>controlador de dados</strong> é o desenvolvedor do aplicativo AduboCalc. Caso necessite entrar em contato, utilize os canais disponíveis na página do aplicativo na Google Play Store.</p>
+    <p>Todas as operações de tratamento de dados descritas nesta política ocorrem <strong>exclusivamente no próprio dispositivo do usuário</strong>, sem envio a servidores externos.</p>
+  </section>
+
+  <!-- 2. DADOS COLETADOS -->
+  <section>
+    <div class="section-num">02 —</div>
+    <h2>Dados Tratados pelo Aplicativo</h2>
+    <div class="divider"></div>
+    <p>O AduboCalc <strong>não coleta, transmite, armazena em nuvem nem compartilha com terceiros nenhum dado pessoal ou sensível</strong> do usuário. O aplicativo é completamente offline.</p>
+    <p>As únicas informações processadas são dados técnicos agronômicos inseridos voluntariamente pelo usuário:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo de dado</th>
+            <th>Finalidade</th>
+            <th>Armazenamento</th>
+            <th>Transmissão</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Resultados de análise de solo</strong><br><small>(pH, P, K, Ca, Mg, H+Al, Al, MO)</small></td>
+            <td>Cálculo de recomendação de adubação</td>
+            <td><span class="pill pill-green">Local (Room DB)</span></td>
+            <td><span class="pill pill-gray">Nenhuma</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cultura selecionada e área</strong></td>
+            <td>Cálculo de doses e corretivos</td>
+            <td><span class="pill pill-green">Local (Room DB)</span></td>
+            <td><span class="pill pill-gray">Nenhuma</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cálculos salvos</strong></td>
+            <td>Histórico para consultas futuras</td>
+            <td><span class="pill pill-green">Local (Room DB)</span></td>
+            <td><span class="pill pill-gray">Nenhuma</span></td>
+          </tr>
+          <tr>
+            <td><strong>PDFs gerados</strong></td>
+            <td>Compartilhamento de resultados</td>
+            <td><span class="pill pill-green">Local (armazenamento interno)</span></td>
+            <td><span class="pill pill-gray">Somente por ação do usuário</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="highlight">
+      <strong>Importante:</strong> nenhuma dessas informações contém dados de identificação pessoal (nome, CPF, localização GPS, contatos etc.). São dados técnicos de laudo agronômico.
+    </div>
+  </section>
+
+  <!-- 3. OFFLINE -->
+  <section>
+    <div class="section-num">03 —</div>
+    <h2>Funcionamento Completamente Offline</h2>
+    <div class="divider"></div>
+    <p>O AduboCalc foi projetado para funcionar <strong>100% sem conexão com a internet</strong>. Isto pode ser verificado tecnicamente:</p>
+    <ul>
+      <li>O <code>AndroidManifest.xml</code> <strong>não declara a permissão</strong> <code>INTERNET</code>.</li>
+      <li>O código-fonte não contém chamadas de rede (sem Retrofit, OkHttp, HttpClient ou equivalentes).</li>
+      <li>Todo o banco de dados agronômico (culturas, doses, fontes nutricionais, tabelas de referência) está embutido diretamente no código do aplicativo.</li>
+      <li>A persistência de cálculos salvos utiliza o banco de dados local <strong>Room (SQLite)</strong>, que reside no dispositivo do usuário.</li>
+    </ul>
+    <p>O aplicativo <strong>nunca realizará conexões de rede</strong> em nenhuma versão futura sem que esta política seja atualizada e o usuário seja informado com antecedência.</p>
+  </section>
+
+  <!-- 4. COMPARTILHAMENTO DE PDF -->
+  <section>
+    <div class="section-num">04 —</div>
+    <h2>Compartilhamento de PDFs pelo Usuário</h2>
+    <div class="divider"></div>
+    <p>O AduboCalc permite gerar um relatório em PDF com os resultados do cálculo de adubação. O PDF é criado localmente no dispositivo e pode ser compartilhado via outros aplicativos (WhatsApp, e-mail etc.) <strong>exclusivamente por iniciativa do próprio usuário</strong>.</p>
+    <ul>
+      <li>O AduboCalc utiliza o <strong>FileProvider</strong> do Android para conceder acesso temporário ao arquivo somente ao aplicativo escolhido pelo usuário no momento do compartilhamento.</li>
+      <li>O desenvolvedor do AduboCalc não tem acesso ao conteúdo do PDF nem ao destinatário escolhido.</li>
+      <li>Após o compartilhamento, o arquivo permanece no armazenamento interno do dispositivo até que seja excluído pelo sistema operacional ou pelo próprio usuário.</li>
+    </ul>
+  </section>
+
+  <!-- 5. AUSÊNCIA DE TERCEIROS -->
+  <section>
+    <div class="section-num">05 —</div>
+    <h2>Ausência de SDKs, Analytics e Publicidade</h2>
+    <div class="divider"></div>
+    <p>O AduboCalc <strong>não integra nenhuma biblioteca de terceiros</strong> voltada para coleta de dados, análise de comportamento, publicidade ou rastreamento, incluindo, sem limitação:</p>
+    <ul>
+      <li>Firebase Analytics / Crashlytics / Remote Config</li>
+      <li>Google AdMob ou qualquer rede de anúncios</li>
+      <li>Facebook SDK, Amplitude, Mixpanel, Segment ou similares</li>
+      <li>Serviços de relatórios de falhas que transmitam dados a servidores externos</li>
+    </ul>
+    <p>O usuário <strong>não é rastreado, perfilado nem monetizado</strong> por meio do AduboCalc.</p>
+  </section>
+
+  <!-- 6. PERMISSÕES DO ANDROID -->
+  <section>
+    <div class="section-num">06 —</div>
+    <h2>Permissões Solicitadas</h2>
+    <div class="divider"></div>
+    <p>O AduboCalc solicita o número mínimo de permissões necessárias para seu funcionamento:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Permissão</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nenhuma permissão sensível</strong></td>
+            <td>O app não acessa câmera, microfone, localização, contatos, SMS ou qualquer dado sensível do dispositivo.</td>
+          </tr>
+          <tr>
+            <td><strong>FileProvider (interno)</strong></td>
+            <td>Mecanismo do Android para compartilhar arquivos PDF com outros apps de forma segura, sem expor o sistema de arquivos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. DIREITOS DO USUÁRIO -->
+  <section>
+    <div class="section-num">07 —</div>
+    <h2>Direitos do Usuário sob a LGPD</h2>
+    <div class="divider"></div>
+    <p>A LGPD garante ao usuário uma série de direitos em relação aos seus dados pessoais (Art. 18). Dado que o AduboCalc não processa dados pessoais identificáveis em seus servidores, a maior parte desses direitos é exercida diretamente no próprio dispositivo:</p>
+    <ul>
+      <li><strong>Acesso e confirmação:</strong> todos os cálculos salvos são visíveis diretamente no aplicativo.</li>
+      <li><strong>Correção:</strong> os dados inseridos podem ser editados ou excluídos a qualquer momento dentro do app.</li>
+      <li><strong>Eliminação:</strong> o usuário pode apagar o histórico de cálculos pelo aplicativo ou desinstalar o AduboCalc para remover todos os dados locais.</li>
+      <li><strong>Portabilidade:</strong> os resultados podem ser exportados em PDF para uso externo.</li>
+      <li><strong>Oposição:</strong> não há tratamento automatizado para fins de decisão ou elaboração de perfis.</li>
+    </ul>
+    <p>Para qualquer dúvida sobre o exercício desses direitos, entre em contato pelo canal indicado na Google Play Store.</p>
+  </section>
+
+  <!-- 8. SEGURANÇA -->
+  <section>
+    <div class="section-num">08 —</div>
+    <h2>Segurança dos Dados</h2>
+    <div class="divider"></div>
+    <p>Como todos os dados residem exclusivamente no dispositivo do usuário, a segurança depende em grande parte das proteções do próprio sistema operacional Android, incluindo:</p>
+    <ul>
+      <li>Isolamento de processo (<em>sandboxing</em>) garantido pelo Android.</li>
+      <li>Banco de dados Room armazenado no diretório privado do aplicativo, inacessível a outros apps sem root.</li>
+      <li>PDFs compartilhados por FileProvider com permissões temporárias e restritas.</li>
+    </ul>
+    <p>Recomenda-se que o usuário mantenha o dispositivo atualizado e protegido por senha/biometria para garantir a segurança de seus dados locais.</p>
+  </section>
+
+  <!-- 9. ATUALIZAÇÕES -->
+  <section>
+    <div class="section-num">09 —</div>
+    <h2>Alterações desta Política</h2>
+    <div class="divider"></div>
+    <p>Esta política pode ser atualizada para refletir mudanças no aplicativo. Em caso de alterações relevantes — especialmente aquelas que impliquem qualquer forma de tratamento de dados pessoais —, o usuário será notificado por meio de atualização na Google Play Store com destaque na descrição da versão.</p>
+    <p>A data de última atualização está indicada no rodapé deste documento. Recomenda-se revisitar esta política periodicamente.</p>
+    <p>A versão mais recente estará sempre disponível na página do AduboCalc na Google Play Store e/ou no site indicado pelo desenvolvedor.</p>
+  </section>
+
+  <!-- 10. CONTATO -->
+  <section>
+    <div class="section-num">10 —</div>
+    <h2>Contato e Encarregado de Dados (DPO)</h2>
+    <div class="divider"></div>
+    <p>Dado o caráter totalmente offline do AduboCalc e a ausência de tratamento de dados pessoais identificáveis, a designação formal de um Encarregado (DPO) nos termos do Art. 41 da LGPD pode não ser obrigatória. Ainda assim, para questões relacionadas a esta política, entre em contato pelo canal disponível na página do app na Google Play Store.</p>
+    <p>Pedidos relacionados a dados serão respondidos no prazo legal de até <strong>15 dias úteis</strong>, conforme previsto na LGPD.</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">AduboCalc</div>
+    <p>Ferramenta de apoio para cálculo de adubação. Para fins comerciais, consulte um Engenheiro Agrônomo habilitado (CREA).</p>
+    <div class="updated">
+      <span class="dot"></span>
+      Última atualização: abril de 2026 — Versão 1.0
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
